@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Iron Maiden Challenge — EDD Fest 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#080808;font-family:'DM Sans',sans-serif;color:#fff}
+#app{min-height:100dvh;max-width:460px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+
+/* BRAND COLOURS
+   Black:    #080808
+   Crimson:  #CC0000
+   Gold:     #C9A84C
+   Surface:  #111111
+   Raised:   #1A1A1A
+*/
+
+/* ── SPONSOR BANNER ── */
+.sponsor-bar{background:#1A1A1A;border-bottom:1px solid #2A2A2A;padding:7px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.sponsor-label{font-size:8px;color:#555;letter-spacing:2px;text-transform:uppercase}
+.sponsor-name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#888;letter-spacing:3px}
+.sponsor-tag{font-size:8px;color:#444;letter-spacing:1px;text-transform:uppercase;text-align:right}
+
+/* ── INTRO ── */
+#intro{min-height:100dvh;background:#080808;display:flex;flex-direction:column;animation:fadeIn 0.4s ease}
+.intro-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 28px 16px;text-align:center;position:relative;overflow:hidden}
+.intro-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(204,0,0,0.15) 0%,transparent 70%);pointer-events:none}
+.skull-row{font-size:32px;margin-bottom:16px;letter-spacing:8px;animation:pulse 3s ease-in-out infinite}
+.fest-badge{background:rgba(204,0,0,0.15);border:1px solid rgba(204,0,0,0.4);color:#CC0000;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;border-radius:3px;margin-bottom:14px;font-weight:600}
+.intro-title{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#fff;line-height:0.95;margin-bottom:4px;letter-spacing:2px}
+.intro-title span{color:#CC0000}
+.intro-anniv{font-family:'Bebas Neue',sans-serif;font-size:13px;color:#C9A84C;letter-spacing:6px;margin-bottom:20px}
+.gold-line{width:50px;height:2px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin:0 auto 20px}
+.intro-desc{color:rgba(255,255,255,0.6);font-size:13.5px;line-height:1.75;max-width:290px;margin:0 auto}
+.intro-desc strong{color:#fff;font-weight:600}
+
+.intro-bottom{background:#0D0D0D;padding:20px 24px 30px;border-top:1px solid #1E1E1E}
+.how-title{color:#C9A84C;font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:12px;text-align:center}
+.how-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.how-step{display:flex;align-items:flex-start;gap:10px}
+.step-num{width:20px;height:20px;border-radius:3px;background:#CC0000;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-text{font-size:12.5px;color:rgba(255,255,255,0.55);line-height:1.55}
+.step-text strong{color:rgba(255,255,255,0.85);font-weight:500}
+.prize-strip{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.prize-icon{font-size:22px;flex-shrink:0}
+.prize-text{font-size:11.5px;color:rgba(255,255,255,0.55);line-height:1.5}
+.prize-text strong{color:#C9A84C;font-weight:600;display:block;font-size:12.5px;margin-bottom:1px}
+.start-btn{width:100%;padding:15px;background:#CC0000;color:#fff;border:none;border-radius:4px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;cursor:pointer;transition:transform 0.1s,background 0.15s}
+.start-btn:active{transform:scale(0.97);background:#A00000}
+.free-tag{text-align:center;color:#333;font-size:10px;margin-top:10px;letter-spacing:0.5px}
+
+/* ── GAME ── */
+#game{min-height:100dvh;background:#080808;flex-direction:column;display:none}
+#game-header{background:#0D0D0D;border-bottom:1px solid #1A1A1A;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ghdr-left{line-height:1}
+.ghdr-title{font-family:'Bebas Neue',sans-serif;font-size:17px;color:#CC0000;letter-spacing:2px}
+.ghdr-sub{color:#333;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.streak-label{color:#333;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;text-align:right;margin-bottom:4px}
+#streak-dots{display:flex;gap:4px;justify-content:flex-end}
+.dot{width:26px;height:26px;border-radius:3px;background:#1A1A1A;display:flex;align-items:center;justify-content:center;transition:all 0.3s;flex-shrink:0;border:1px solid #252525}
+.dot.filled{background:#CC0000;border-color:#CC0000;transform:scale(1.05)}
+.dot.gold{background:#C9A84C;border-color:#C9A84C}
+#prog-wrap{height:2px;background:#1A1A1A;flex-shrink:0}
+#prog-bar{height:100%;background:#CC0000;transition:width 0.5s ease;width:0%}
+
+/* ── QUESTION CARD ── */
+#q-area{flex:1;padding:14px;display:flex;flex-direction:column;overflow:auto}
+.q-counter{font-size:9px;color:#333;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;text-align:center}
+.q-card{background:#111;border-radius:10px;border:1px solid #1E1E1E;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:300px}
+.q-card-top{padding:20px 18px 16px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;background:linear-gradient(160deg,#0F0F0F 0%,#111 100%)}
+.q-cat{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;border-radius:2px;margin-bottom:14px;display:inline-block}
+.cat-disc{background:rgba(29,78,216,0.2);color:#60A5FA}
+.cat-memb{background:rgba(109,40,217,0.2);color:#C084FC}
+.cat-hist{background:rgba(21,128,61,0.2);color:#4ADE80}
+.cat-tour{background:rgba(234,88,12,0.2);color:#FB923C}
+.cat-triv{background:rgba(201,168,76,0.15);color:#C9A84C}
+.q-emoji{font-size:36px;margin-bottom:12px;line-height:1}
+.q-text{font-family:'DM Sans',sans-serif;font-size:17px;color:#fff;line-height:1.55;font-weight:500;max-width:320px}
+.q-card-bottom{background:#0D0D0D;border-top:1px solid #1A1A1A;padding:10px 16px;min-height:52px;display:flex;align-items:center}
+.q-fact{font-size:11.5px;color:#444;line-height:1.5;font-style:italic;text-align:center;width:100%}
+.q-fact.correct{color:#4ADE80}
+.q-fact.wrong{color:#F87171}
+
+/* ── ACTION ── */
+#action{padding:10px 14px 26px;flex-shrink:0;background:#080808;border-top:1px solid #111}
+.tf-row{display:flex;gap:8px}
+.tf-btn{flex:1;padding:16px 8px;border:none;border-radius:4px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;cursor:pointer;transition:transform 0.1s,opacity 0.1s;display:flex;align-items:center;justify-content:center;gap:6px}
+.tf-btn:active{transform:scale(0.96)}
+.btn-true{background:#1A3A1A;color:#4ADE80;border:1px solid #2A4A2A}
+.btn-true:hover{background:#1E4A1E}
+.btn-false{background:#3A1A1A;color:#F87171;border:1px solid #4A2A2A}
+.btn-false:hover{background:#4A1E1E}
+#result-banner{border-radius:6px;padding:14px 16px;animation:slideUp 0.3s ease;text-align:center}
+.res-verdict{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;margin-bottom:2px}
+.res-sub{font-size:11.5px;color:rgba(255,255,255,0.6)}
+
+/* ── MODALS ── */
+.modal{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;animation:fadeIn 0.25s ease;padding:24px}
+.modal-inner{width:100%;max-width:400px}
+.modal-dark{background:#080808}
+.modal-gold{background:linear-gradient(160deg,#1A1200 0%,#0D0D0D 100%);border:1px solid rgba(201,168,76,0.2)}
+.modal-btn{width:100%;padding:14px;border:none;border-radius:4px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;cursor:pointer;transition:transform 0.1s}
+.modal-btn:active{transform:scale(0.97)}
+.btn-red{background:#CC0000;color:#fff}
+.btn-surface{background:#1A1A1A;color:#fff;border:1px solid #2A2A2A}
+.field{margin-bottom:11px}
+.field label{display:block;color:#444;font-size:10px;font-weight:600;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+.field input{width:100%;padding:11px 12px;border-radius:4px;border:1px solid #252525;background:#111;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none}
+.field input::placeholder{color:#333}
+.field input:focus{border-color:#CC0000}
+.code-box{background:#1A1A1A;border:1px solid #C9A84C;border-radius:6px;padding:14px 20px;text-align:center;margin-bottom:22px}
+.code-label{font-size:9px;color:#C9A84C;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.code-value{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;letter-spacing:6px}
+.verify-tick{width:72px;height:72px;border-radius:50%;background:#C9A84C;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;animation:pop 0.5s ease}
+
+/* ── ALREADY CLAIMED ── */
+#claimed-screen{min-height:100dvh;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;display:none}
+
+/* ── ANIMS ── */
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(0.7);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes shimmer{0%{color:#C9A84C}50%{color:#FFD700}100%{color:#C9A84C}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ── ALREADY CLAIMED ── -->
+  <div id="claimed-screen">
+    <div style="font-size:48px;margin-bottom:16px">🛡️</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:#C9A84C;letter-spacing:2px;margin-bottom:8px">Prize Already Claimed</div>
+    <div style="color:#555;font-size:13px;line-height:1.65;margin-bottom:8px" id="claimed-name-msg"></div>
+    <div style="color:#333;font-size:12px;line-height:1.65;margin-bottom:28px">Each device can only claim one prize.<br>The code below was issued to this device.</div>
+    <div class="code-box" style="width:100%;max-width:320px;margin:0 auto 28px">
+      <div class="code-label">Your Prize Code</div>
+      <div class="code-value" id="claimed-code"></div>
+    </div>
+    <div style="color:#333;font-size:11px">EDD Fest 2026 · Knebworth</div>
+  </div>
+
+  <!-- ── INTRO ── -->
+  <div id="intro">
+    <div class="sponsor-bar">
+      <div><div class="sponsor-label">Powered by</div><div class="sponsor-name">BRAND X</div></div>
+      <div class="sponsor-tag">EDD Fest 2026<br>Knebworth</div>
+    </div>
+    <div class="intro-hero">
+      <div class="skull-row">💀 ⚔️ 💀</div>
+      <div class="fest-badge">EDD Fest 2026 · Knebworth · 50th Anniversary</div>
+      <div class="intro-title">The Iron<br><span>Maiden</span><br>Challenge</div>
+      <div class="intro-anniv">50 Years of the Beast</div>
+      <div class="gold-line"></div>
+      <div class="intro-desc">
+        Think you know your Iron Maiden?<br>
+        We've got <strong>True or False</strong> statements about the band's 50-year history.<br>
+        Get <strong>5 in a row correct</strong> and win a prize from the <strong>Brand X stand</strong>.
+      </div>
+    </div>
+    <div class="intro-bottom">
+      <div class="how-title">How to play</div>
+      <div class="how-steps">
+        <div class="how-step"><div class="step-num">1</div><div class="step-text">A statement about Iron Maiden appears. Is it <strong>True</strong> or <strong>False</strong>? Think carefully — some will surprise you.</div></div>
+        <div class="how-step"><div class="step-num">2</div><div class="step-text">Get it right and your streak builds. Get it wrong and you start over.</div></div>
+        <div class="how-step"><div class="step-num">3</div><div class="step-text">Hit <strong>5 in a row</strong> — register your details and collect your prize from the <strong>Brand X stand</strong>. One prize per device.</div></div>
+      </div>
+      <div class="prize-strip">
+        <div class="prize-icon">🏆</div>
+        <div class="prize-text"><strong>One Prize Per Device</strong>Winners receive a unique code. Show your verified screen at the Brand X stand to claim. One claim only — no exceptions!</div>
+      </div>
+      <button class="start-btn" onclick="startGame()">BEGIN THE CHALLENGE →</button>
+      <div class="free-tag">Free to play · One prize per device · EDD Fest 2026</div>
+    </div>
+  </div>
+
+  <!-- ── GAME ── -->
+  <div id="game">
+    <div class="sponsor-bar" style="border-bottom:1px solid #1A1A1A">
+      <div><div class="sponsor-label">Powered by</div><div class="sponsor-name" style="font-size:14px;color:#555">BRAND X</div></div>
+      <div class="sponsor-tag" style="color:#333">EDD Fest 2026</div>
+    </div>
+    <div id="game-header">
+      <div class="ghdr-left"><div class="ghdr-title">Iron Maiden Challenge</div><div class="ghdr-sub">50th Anniversary · True or False</div></div>
+      <div><div class="streak-label">Streak</div><div id="streak-dots"></div></div>
+    </div>
+    <div id="prog-wrap"><div id="prog-bar"></div></div>
+    <div id="q-area">
+      <div class="q-counter" id="q-counter">Question 1</div>
+      <div class="q-card" id="q-card">
+        <div class="q-card-top" id="q-top"></div>
+        <div class="q-card-bottom"><div class="q-fact" id="q-fact">Make your call...</div></div>
+      </div>
+    </div>
+    <div id="action"><div id="action-inner"></div></div>
+  </div>
+
+</div>
+
+<script>
+const STREAK_TO_WIN = 5;
+const STORAGE_KEY = 'im_eddfest_2026_claimed';
+
+const QUESTIONS = [
+  {q:"Iron Maiden was founded by Steve Harris on Christmas Day 1975",a:true,fact:"Harris formed the band in Leyton, East London at just 19 years old — on 25 December 1975.",cat:"hist",emoji:"📅"},
+  {q:"Paul Di'Anno sang on three Iron Maiden studio albums",a:false,fact:"Di'Anno recorded just two: the debut 'Iron Maiden' (1980) and 'Killers' (1981).",cat:"memb",emoji:"🎤"},
+  {q:"Bruce Dickinson holds a commercial airline pilot's licence",a:true,fact:"Dickinson is a fully qualified captain and has personally flown the band's Boeing 747, Ed Force One.",cat:"triv",emoji:"✈️"},
+  {q:"'The Number of the Beast' was Iron Maiden's first UK No.1 album",a:true,fact:"Released in March 1982, it was their commercial breakthrough — and first chart-topper.",cat:"disc",emoji:"🏆"},
+  {q:"Iron Maiden performed at Live Aid in July 1985",a:false,fact:"Maiden did not appear at Live Aid. They were deep into their gruelling World Slavery Tour.",cat:"hist",emoji:"🎸"},
+  {q:"Dave Murray has featured on all 17 of Iron Maiden's studio albums",a:true,fact:"Murray and Steve Harris are the only two members to appear on every single studio recording.",cat:"memb",emoji:"🎸"},
+  {q:"'Wasted Years' was written by Adrian Smith",a:true,fact:"Smith wrote the fan favourite during the Somewhere in Time sessions in 1986.",cat:"disc",emoji:"🎵"},
+  {q:"Blaze Bayley fronted Iron Maiden on two studio albums",a:true,fact:"Bayley sang on 'The X Factor' (1995) and 'Virtual XI' (1998) before Dickinson returned.",cat:"memb",emoji:"🎤"},
+  {q:"Eddie the Head was created by artist Derek Riggs",a:true,fact:"Riggs designed the iconic mascot from the debut album — one of rock's most recognisable images.",cat:"triv",emoji:"💀"},
+  {q:"Steve Harris is a lifelong Arsenal supporter",a:false,fact:"Harris is a passionate West Ham United fan. Hammers references have appeared in Maiden songs.",cat:"triv",emoji:"⚽"},
+  {q:"Iron Maiden's debut single was 'Running Free', released in February 1980",a:true,fact:"It made Maiden one of the first acts to perform a new single live on Top of the Pops.",cat:"disc",emoji:"📻"},
+  {q:"'Empire of the Clouds' is Iron Maiden's longest studio track at over 18 minutes",a:true,fact:"Written entirely by Dickinson at the piano, it runs 18:01 on The Book of Souls (2015).",cat:"disc",emoji:"⏱️"},
+  {q:"Iron Maiden has sold fewer than 50 million albums worldwide",a:false,fact:"Maiden have sold over 100 million albums across their 50-year career.",cat:"hist",emoji:"💿"},
+  {q:"Nicko McBrain replaced Clive Burr as Iron Maiden's drummer in 1982",a:true,fact:"McBrain joined from French band Trust and has held the drum seat every since.",cat:"memb",emoji:"🥁"},
+  {q:"'Run to the Hills' reached No.1 in the UK singles chart",a:false,fact:"It peaked at No.7 in February 1982 — a massive hit, but never quite the chart-topper many assume.",cat:"disc",emoji:"📊"},
+  {q:"'Aces High' tells the story of RAF pilots during the Battle of Britain",a:true,fact:"The Powerslave (1984) opener is a tribute to the RAF's finest hour in the summer of 1940.",cat:"disc",emoji:"✈️"},
+  {q:"'2 Minutes to Midnight' takes its title from the Doomsday Clock",a:true,fact:"The clock represents how close humanity is to catastrophe — written at the height of Cold War tension.",cat:"triv",emoji:"🕐"},
+  {q:"When Bruce Dickinson left in 1993, he was replaced by Paul Di'Anno",a:false,fact:"Dickinson was replaced by Blaze Bayley in 1994. Di'Anno had left over a decade earlier.",cat:"memb",emoji:"🎤"},
+  {q:"The Powerslave album was recorded at Compass Point Studios in Nassau, the Bahamas",a:true,fact:"The 1984 classic was laid down in the Bahamas — a location favoured by many major rock acts.",cat:"disc",emoji:"🏖️"},
+  {q:"'Hallowed Be Thy Name' appears on the album 'Piece of Mind'",a:false,fact:"It's on 'The Number of the Beast' (1982) — widely regarded as the greatest song in Maiden's catalogue.",cat:"disc",emoji:"🎵"},
+  {q:"Steve Harris has never performed a guitar solo in Iron Maiden's 50-year history",a:true,fact:"Harris plays bass exclusively, leaving guitar heroics to Murray, Smith and Gers.",cat:"memb",emoji:"🎸"},
+  {q:"Adrian Smith rejoined Iron Maiden alongside Janick Gers in 1999, giving them three guitarists",a:true,fact:"Rather than replacing Gers, Maiden kept three guitarists — a unique lineup they've maintained ever since.",cat:"memb",emoji:"🎸"},
+  {q:"Iron Maiden's tour aircraft is officially known as Ed Force One",a:true,fact:"Their customised Boeing 747, captained by Dickinson, is as iconic as the band itself.",cat:"triv",emoji:"✈️"},
+  {q:"'The Trooper' is based on the Charge of the Light Brigade in the Crimean War",a:true,fact:"Steve Harris wrote it from the perspective of a doomed cavalryman in the disastrous 1854 battle.",cat:"disc",emoji:"⚔️"},
+  {q:"Iron Maiden formed in Brixton, South London",a:false,fact:"They formed in Leyton, East London — Steve Harris's home turf, and firmly West Ham country.",cat:"hist",emoji:"📍"},
+  {q:"Janick Gers joined Iron Maiden as a permanent member in 1990",a:true,fact:"Gers replaced Adrian Smith in 1990, and when Smith returned in 1999, Maiden uniquely kept all three.",cat:"memb",emoji:"🎸"},
+  {q:"'Fear of the Dark' was the last album Bruce Dickinson recorded in his first stint with Maiden",a:true,fact:"Released in 1992, it was his sign-off before departing. He returned eight years later on Brave New World.",cat:"disc",emoji:"🎵"},
+  {q:"Iron Maiden have released 17 studio albums",a:true,fact:"From their debut in 1980 to Senjutsu in 2021, Maiden have 17 studio albums to their name.",cat:"disc",emoji:"💿"},
+  {q:"'Run to the Hills' was Iron Maiden's debut single",a:false,fact:"Their debut single was 'Running Free' in February 1980. 'Run to the Hills' came two years later.",cat:"disc",emoji:"📻"},
+  {q:"Iron Maiden's debut album was produced by Martin Birch",a:false,fact:"The debut was produced by Will Malone. Birch took over from Killers (1981) onwards.",cat:"hist",emoji:"🎚️"},
+];
+
+const CAT_CLASS = {hist:'cat-hist',memb:'cat-memb',disc:'cat-disc',tour:'cat-tour',triv:'cat-triv'};
+const CAT_LABEL = {hist:'History',memb:'Members',disc:'Discography',tour:'Tours',triv:'Trivia'};
+
+let questions=[],idx=0,streak=0,phase='intro',regName='',regEmail='',regPhone='';
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function generateCode(){
+  const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code='IM50-';
+  for(let i=0;i<5;i++)code+=c[Math.floor(Math.random()*c.length)];
+  return code;
+}
+
+// Check if already claimed on load
+window.addEventListener('DOMContentLoaded',()=>{
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const data=JSON.parse(saved);
+      document.getElementById('claimed-name-msg').textContent=`This prize was claimed by ${data.name}.`;
+      document.getElementById('claimed-code').textContent=data.code;
+      document.getElementById('claimed-screen').style.display='flex';
+      document.getElementById('intro').style.display='none';
+    }
+  }catch(e){}
+});
+
+function startGame(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('game').style.display='flex';
+  document.getElementById('game').style.flexDirection='column';
+  questions=shuffle([...QUESTIONS]);
+  idx=0;streak=0;phase='playing';
+  renderQuestion();
+}
+
+function renderDots(){
+  const el=document.getElementById('streak-dots');
+  el.innerHTML='';
+  for(let i=0;i<STREAK_TO_WIN;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i<streak?' filled':'');
+    if(i<streak)d.innerHTML=`<svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    el.appendChild(d);
+  }
+}
+
+function renderQuestion(){
+  const q=questions[idx];
+  document.getElementById('q-counter').textContent=`Question ${idx+1} of ${questions.length}`;
+  document.getElementById('prog-bar').style.width=(idx/questions.length*100)+'%';
+  renderDots();
+  document.getElementById('q-top').innerHTML=`
+    <div class="q-cat ${CAT_CLASS[q.cat]}">${CAT_LABEL[q.cat]}</div>
+    <div class="q-emoji">${q.emoji}</div>
+    <div class="q-text">"${q.q}"</div>`;
+  document.getElementById('q-fact').textContent='Make your call...';
+  document.getElementById('q-fact').className='q-fact';
+  document.getElementById('action-inner').innerHTML=`
+    <div class="tf-row">
+      <button class="tf-btn btn-true" onclick="answer(true)">✓ TRUE</button>
+      <button class="tf-btn btn-false" onclick="answer(false)">✗ FALSE</button>
+    </div>`;
+}
+
+function answer(choice){
+  if(phase!=='playing')return;
+  const q=questions[idx];
+  const ok=choice===q.a;
+  phase='revealing';
+  // Disable buttons
+  document.querySelectorAll('.tf-btn').forEach(b=>b.style.pointerEvents='none');
+  // Show fact
+  const factEl=document.getElementById('q-fact');
+  factEl.textContent=(ok?'✓ Correct — ':'✗ Wrong — ')+q.fact;
+  factEl.className='q-fact '+(ok?'correct':'wrong');
+  // Result banner
+  document.getElementById('action-inner').innerHTML=`
+    <div id="result-banner" style="background:${ok?'rgba(21,128,61,0.2)':'rgba(185,28,28,0.2)'};border:1px solid ${ok?'#166534':'#991B1B'}">
+      <div class="res-verdict" style="color:${ok?'#4ADE80':'#F87171'}">${ok?'CORRECT!':'WRONG!'}</div>
+      <div class="res-sub">The answer is <strong style="color:#fff">${q.a?'TRUE':'FALSE'}</strong>${ok?' — streak continues!':' — game over.'}</div>
+    </div>`;
+  setTimeout(()=>{
+    if(ok){
+      streak++;
+      if(streak>=STREAK_TO_WIN){phase='prize';showPrize();}
+      else{idx++;phase='playing';renderQuestion();}
+    }else{phase='gameover';showGameOver();}
+  },2500);
+}
+
+function removeModal(){const o=document.getElementById('modal');if(o)o.remove();}
+
+function brandHeader(){return`<div style="text-align:center;margin-bottom:20px"><div style="font-size:9px;color:#CC0000;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:3px">EDD FEST 2026 · KNEBWORTH</div><div style="font-family:'Bebas Neue',sans-serif;font-size:11px;color:#333;letter-spacing:3px">POWERED BY BRAND X</div></div>`;}
+
+function showGameOver(){
+  removeModal();
+  const m=document.createElement('div');
+  m.id='modal';m.className='modal modal-dark';
+  m.innerHTML=`<div class="modal-inner" style="text-align:center">
+    ${brandHeader()}
+    <div style="font-size:52px;margin-bottom:12px">💀</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;letter-spacing:2px;margin-bottom:4px">The Reaper Wins</div>
+    <div style="color:#555;font-size:13px;margin-bottom:6px">You reached a streak of</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:80px;color:#CC0000;line-height:1;margin-bottom:4px">${streak}</div>
+    <div style="color:#333;font-size:12px;line-height:1.6;margin-bottom:26px">${streak>=(STREAK_TO_WIN-1)?'So close — one more and you had it.':'You need '+STREAK_TO_WIN+' correct in a row to win a prize.'}</div>
+    <button class="modal-btn btn-red" onclick="restart()" style="margin-bottom:8px">Try Again</button>
+    <button class="modal-btn btn-surface" onclick="goIntro()" style="margin-top:8px">Back to Start</button>
+    <div style="color:#222;font-size:11px;margin-top:16px">EDD Fest 2026 · Knebworth</div>
+  </div>`;
+  document.getElementById('app').appendChild(m);
+}
+
+function showPrize(){
+  removeModal();
+  const m=document.createElement('div');
+  m.id='modal';m.className='modal modal-dark';
+  m.innerHTML=`<div class="modal-inner" style="text-align:center">
+    ${brandHeader()}
+    <div style="font-size:58px;margin-bottom:14px;animation:pop 0.5s ease">🏆</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:#C9A84C;letter-spacing:4px;margin-bottom:8px">5-STREAK CHAMPION</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;letter-spacing:2px;line-height:1;margin-bottom:14px">Up the Irons!</div>
+    <div style="color:rgba(255,255,255,0.5);font-size:13px;line-height:1.75;margin-bottom:26px;max-width:290px;margin-left:auto;margin-right:auto">
+      You know your Maiden. Register below to generate your unique prize code — then show your screen at the <strong style="color:#fff">Brand X stand</strong>.
+    </div>
+    <div style="background:rgba(204,0,0,0.1);border:1px solid rgba(204,0,0,0.3);border-radius:6px;padding:10px 14px;margin-bottom:22px;font-size:11px;color:#888;line-height:1.55">
+      ⚠️ Each device can only claim one prize. Your unique code will be saved to this device.
+    </div>
+    <button class="modal-btn btn-red" onclick="showRegister()" style="margin-bottom:10px">Generate My Prize Code →</button>
+    <div onclick="restart()" style="color:#222;font-size:12px;cursor:pointer;margin-top:6px">Skip &amp; play again (forfeits prize)</div>
+  </div>`;
+  document.getElementById('app').appendChild(m);
+}
+
+function showRegister(){
+  removeModal();
+  const m=document.createElement('div');
+  m.id='modal';m.className='modal modal-dark';
+  m.innerHTML=`<div class="modal-inner">
+    ${brandHeader()}
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;letter-spacing:1px">Claim Your Prize</div>
+      <div style="color:#444;font-size:12px;margin-top:3px">Register to generate your unique code</div>
+    </div>
+    <div class="field"><label>Full Name *</label><input id="r-name" type="text" placeholder="Your name" oninput="regName=this.value;checkReg()"></div>
+    <div class="field"><label>Email Address *</label><input id="r-email" type="email" placeholder="your@email.com" oninput="regEmail=this.value;checkReg()"></div>
+    <div class="field" style="margin-bottom:16px"><label>Mobile Number</label><input id="r-phone" type="tel" placeholder="+44 7700 000000" oninput="regPhone=this.value"></div>
+    <div style="color:#2A2A2A;font-size:10px;text-align:center;margin-bottom:14px;line-height:1.6">By registering you agree to be contacted by Brand X. Your data is kept secure and never shared with third parties.</div>
+    <button id="reg-btn" class="modal-btn btn-red" onclick="submitReg()" style="opacity:0.25;pointer-events:none">Generate Prize Code →</button>
+  </div>`;
+  document.getElementById('app').appendChild(m);
+}
+
+function checkReg(){
+  const btn=document.getElementById('reg-btn');
+  if(btn){const ok=regName.trim()&&regEmail.includes('@');btn.style.opacity=ok?'1':'0.25';btn.style.pointerEvents=ok?'auto':'none';}
+}
+
+function submitReg(){
+  if(!regName.trim()||!regEmail.includes('@'))return;
+  const code=generateCode();
+  // Save to localStorage — one per device
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({name:regName.trim(),email:regEmail,phone:regPhone,code,ts:Date.now()}));
+  }catch(e){}
+  removeModal();
+  const m=document.createElement('div');
+  m.id='modal';m.className='modal modal-dark';
+  m.innerHTML=`<div class="modal-inner" style="text-align:center">
+    ${brandHeader()}
+    <div class="verify-tick">
+      <svg width="36" height="28" viewBox="0 0 36 28" fill="none"><path d="M2 15L12 25L34 2" stroke="#0D0D0D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;letter-spacing:2px;margin-bottom:4px">Winner Verified</div>
+    <div style="color:#C9A84C;font-size:18px;font-weight:600;margin-bottom:3px">${regName.trim()}</div>
+    <div style="color:#333;font-size:12px;margin-bottom:22px">Iron Maiden Challenge · 5-Streak Champion · EDD Fest 2026</div>
+    <div class="code-box">
+      <div class="code-label">Your Unique Prize Code</div>
+      <div class="code-value">${code}</div>
+    </div>
+    <div style="background:#111;border:1px solid #1E1E1E;border-radius:6px;padding:14px;margin-bottom:20px;font-size:12px;color:#555;line-height:1.6;text-align:center">
+      Show this screen and your code to the team at the<br><strong style="color:#888">Brand X stand at EDD Fest</strong><br><span style="color:#333;font-size:10px">This code is saved to your device. One claim only.</span>
+    </div>
+    <div style="color:#222;font-size:11px">Up the Irons! 🤘</div>
+  </div>`;
+  document.getElementById('app').appendChild(m);
+}
+
+function restart(){
+  removeModal();
+  questions=shuffle([...QUESTIONS]);
+  idx=0;streak=0;phase='playing';
+  regName='';regEmail='';regPhone='';
+  renderQuestion();
+}
+
+function goIntro(){
+  removeModal();
+  document.getElementById('game').style.display='none';
+  document.getElementById('intro').style.display='flex';
+}
+</script>
+</body>
+</html>
